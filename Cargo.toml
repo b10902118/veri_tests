@@ -1,4 +1,26 @@
 [package]
-name = "sample-ringbuffer"
+name = "smoltcp-packet-buffer-verification"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
+rust-version = "1.91"
+license = "0BSD"
+publish = false
+
+[package.metadata.verus]
+verify = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(verus_keep_ghost)'] }
+
+[dependencies]
+verus_builtin_macros = "=0.0.0-2026-11-15-0327"
+managed = { path = "third_party/managed", version = "0.8", default-features = false }
+defmt = { version = "1", optional = true }
+
+[features]
+default = []
+std = ["managed/std", "alloc"]
+alloc = ["managed/alloc", "defmt?/alloc"]
+
+# Keep this crate independent of the surrounding project.
+[workspace]
